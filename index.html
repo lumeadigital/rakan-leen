@@ -315,11 +315,12 @@
     }
 
     /* =========================================================
-       الشاشة الأولى: متناسقة بـ خط موحد لكلمة حفل زفاف وتنزيل المربعات
+       الشاشة الأولى: توازن بصري متكافئ ومريح للعين
        ========================================================= */
     .hero-full-screen {
       width: 100%;
       height: 100vh;
+      min-height: 620px;
       position: relative;
       z-index: 2;
       background: 
@@ -327,9 +328,9 @@
         url('1.jpg') center center / cover no-repeat;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: center;
       align-items: center;
-      padding: 27vh 20px 10vh 20px;
+      padding: 48px 24px 68px 24px;
       text-align: center;
     }
 
@@ -347,12 +348,12 @@
 
     .hero-warm-spotlight {
       position: absolute;
-      top: 24vh;
+      top: 50%;
       left: 50%;
-      transform: translateX(-50%);
-      width: 280px;
-      height: 240px;
-      background: radial-gradient(circle, rgba(255, 248, 236, 0.45) 0%, rgba(255, 248, 236, 0) 72%);
+      transform: translate(-50%, -50%);
+      width: 300px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(255, 248, 236, 0.48) 0%, rgba(255, 248, 236, 0) 72%);
       pointer-events: none;
       z-index: 1;
     }
@@ -365,50 +366,52 @@
       width: 100%;
       position: relative;
       z-index: 3;
+      transform: translateY(14px);
     }
 
-    /* 1. عنوان حفل زفاف بخط موحد ومناسب */
+    /* 1. عنوان حفل زفاف ناعم بدون فراغات بين الحروف */
     .hero-wedding-crest {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-top: 14px;
+      margin-top: 0;
     }
 
     .hero-header-box {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .hero-ornament-line {
-      width: 30px;
+      width: 24px;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--espresso-ink));
-      opacity: 0.55;
+      background: linear-gradient(90deg, transparent, var(--taupe-soft));
+      opacity: 0.48;
     }
     .hero-ornament-line.right {
-      background: linear-gradient(90deg, var(--espresso-ink), transparent);
+      background: linear-gradient(90deg, var(--taupe-soft), transparent);
     }
 
     .hero-title {
-      font-family: var(--font-serif-ar);
-      font-size: 1.32rem;
-      color: var(--espresso-ink);
-      letter-spacing: 3px;
-      font-weight: 700;
-      text-shadow: 0 1px 12px rgba(255, 248, 238, 0.9);
-      padding-right: 3px;
+      font-family: var(--font-sans-ar);
+      font-size: 0.96rem;
+      color: var(--taupe-soft);
+      letter-spacing: normal;
+      word-spacing: 2px;
+      font-weight: 400;
+      text-shadow: 0 1px 10px rgba(255, 248, 238, 0.9);
+      line-height: 1.3;
     }
 
-    /* 2. أسماء العرسان */
+    /* 2. أسماء العرسان بتمركز متوازن */
     .hero-stacked-names {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin-top: 26px;
+      margin-top: 20px;
     }
 
     .hero-name-line {
@@ -417,39 +420,39 @@
       font-weight: 700;
       color: var(--espresso-ink);
       text-shadow: 0 2px 16px rgba(255, 248, 238, 0.95);
-      line-height: 1.1;
+      line-height: 1.12;
     }
 
     .hero-name-amp {
       font-family: var(--font-en-italic);
       font-style: italic;
-      font-size: 1.5rem;
+      font-size: 1.48rem;
       color: var(--honey-gold);
-      margin: 2px 0;
+      margin: 4px 0;
       line-height: 1;
     }
 
-    /* 3. مربعا الوقت والتاريخ في مكان مريح ومتوازن */
+    /* 3. مربعا الوقت والتاريخ بمسافة متناغمة */
     .hero-meta-squares {
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 12px;
       width: 100%;
-      max-width: 242px;
-      margin-top: 58px;
+      max-width: 244px;
+      margin-top: 38px;
       position: relative;
       z-index: 3;
     }
 
     .meta-square-card {
       flex: 1;
-      background: rgba(255, 250, 243, 0.82);
+      background: rgba(255, 250, 243, 0.84);
       border: 1px solid rgba(176, 132, 78, 0.36);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-radius: 14px;
-      padding: 7px 8px;
+      padding: 8px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -713,33 +716,45 @@
       transform: translateY(-2px);
     }
 
-    /* بطاقة التقويم */
+    /* بطاقة التقويم المتناسقة بصرياً */
     .mini-calendar-card {
-      width: 196px;
-      margin: 2px auto;
-      background: #ffffff;
-      border-radius: 20px;
+      width: 204px;
+      margin: 4px auto;
+      background: linear-gradient(180deg, #fffdf9 0%, #fcf7ef 100%);
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 12px 30px rgba(58, 43, 30, 0.08), 0 0 0 1px var(--gold-border);
+      box-shadow: 0 12px 28px rgba(58, 43, 30, 0.08), 0 0 0 1px var(--gold-border);
       color: var(--espresso-ink);
       text-align: center;
+      display: flex;
+      flex-direction: column;
     }
 
     .mini-cal-header {
       background: linear-gradient(135deg, #b0844e, #8c6436);
       color: #ffffff;
-      padding: 9px 12px;
+      padding: 10px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: var(--font-en);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
+    }
+
+    .mini-cal-body {
+      padding: 16px 14px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     .mini-cal-number-box {
-      height: 76px;
+      height: 68px;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -748,7 +763,7 @@
 
     .mini-cal-day-num {
       font-family: var(--font-en);
-      font-size: 4.1rem;
+      font-size: 3.75rem;
       font-weight: 600;
       line-height: 1;
       color: var(--espresso-ink);
@@ -756,22 +771,29 @@
       transition: transform 0.25s ease;
     }
 
+    .mini-cal-divider {
+      width: 44px;
+      height: 1px;
+      background: rgba(176, 132, 78, 0.28);
+      margin: 2px 0;
+    }
+
     .mini-cal-footer {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 2.5px;
-      color: var(--honey-gold);
-      margin-top: -2px;
+      letter-spacing: 2.2px;
+      color: var(--honey-deep);
       font-family: var(--font-en);
+      line-height: 1.2;
     }
 
     .mini-cal-time {
       font-family: var(--font-en);
-      font-size: 1.05rem;
-      font-weight: 600;
+      font-size: 0.94rem;
+      font-weight: 700;
       letter-spacing: 1px;
-      color: var(--espresso-ink);
-      margin: 4px 0 14px 0;
+      color: var(--taupe-soft);
+      line-height: 1.3;
     }
 
     .countdown-title {
@@ -1309,7 +1331,7 @@
       <div class="hero-warm-spotlight"></div>
 
       <div class="hero-unified-block">
-        <div class="hero-wedding-crest" style="margin-top: 36px;">
+        <div class="hero-wedding-crest">
           <div class="hero-header-box">
             <div class="hero-ornament-line"></div>
             <div class="hero-title">حفل زفاف</div>
@@ -1318,14 +1340,14 @@
         </div>
 
         <!-- أسماء العرسان -->
-        <div class="hero-stacked-names" style="margin-top: 26px;">
+        <div class="hero-stacked-names">
           <span class="hero-name-line">راكان</span>
           <span class="hero-name-amp">&</span>
           <span class="hero-name-line">لين</span>
         </div>
 
         <!-- مربعا الوقت والتاريخ في مكان مريح ومتوازن -->
-        <div class="hero-meta-squares" style="margin-top: 58px;">
+        <div class="hero-meta-squares">
           <div class="meta-square-card">
             <i class="fa-regular fa-clock"></i>
             <span class="meta-square-title">مساءً</span>
@@ -1333,8 +1355,8 @@
           </div>
           <div class="meta-square-card">
             <i class="fa-regular fa-calendar"></i>
-            <span class="meta-square-title">الأربعاء</span>
-            <span class="meta-square-value">2026.12.02</span>
+            <span class="meta-square-title">السبت</span>
+            <span class="meta-square-value">2027.01.02</span>
           </div>
         </div>
       </div>
@@ -1395,15 +1417,18 @@
 
         <div class="mini-calendar-card" style="margin-top: 8px;">
           <div class="mini-cal-header">
-            <span>WED</span>
-            <span>DECEMBER</span>
-            <span>2026</span>
+            <span>SAT</span>
+            <span>JANUARY</span>
+            <span>2027</span>
           </div>
-          <div class="mini-cal-number-box">
-            <div class="mini-cal-day-num" id="rollingDate">--</div>
+          <div class="mini-cal-body">
+            <div class="mini-cal-number-box">
+              <div class="mini-cal-day-num" id="rollingDate">--</div>
+            </div>
+            <div class="mini-cal-divider"></div>
+            <div class="mini-cal-footer">SATURDAY</div>
+            <div class="mini-cal-time">7:00 PM</div>
           </div>
-          <div class="mini-cal-footer">WEDNESDAY</div>
-          <div class="mini-cal-time">7:00 PM</div>
         </div>
 
         <div class="countdown-title">العد التنازلي لليلة العمر</div>
@@ -1520,7 +1545,7 @@
         <div class="couple-names-closing">
           راكان <span>&</span> لين
         </div>
-        <div class="wedding-date-closing">02.12.2026</div>
+        <div class="wedding-date-closing">02.01.2027</div>
 
         <div class="creator-credit">
           <a href="https://instagram.com/lumea_.digital" target="_blank" class="creator-link">
@@ -1885,7 +1910,7 @@
     }
     renderShimmer();
 
-    const weddingDate = new Date('2026-12-02T19:00:00+03:00').getTime();
+    const weddingDate = new Date('2027-01-02T19:00:00+03:00').getTime();
 
     function updateCountdown() {
       const now = new Date().getTime();
@@ -1909,7 +1934,7 @@
     updateCountdown();
 
     function addToCalendar() {
-      const icsData = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:حفل زفاف راكان & لين\nLOCATION:قاعات النعمان للاحتفالات - عمان شارع الأردن\nDTSTART:20261202T160000Z\nDTEND:20261202T210000Z\nDESCRIPTION:حفل زفاف راكان ولين\nEND:VCALENDAR`;
+      const icsData = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:حفل زفاف راكان & لين\nLOCATION:قاعات النعمان للاحتفالات - عمان شارع الأردن\nDTSTART:20270102T160000Z\nDTEND:20270102T210000Z\nDESCRIPTION:حفل زفاف راكان ولين\nEND:VCALENDAR`;
       const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
       const link = document.createElement('a');
       link.href = window.URL.createObjectURL(blob);
