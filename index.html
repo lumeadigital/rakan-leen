@@ -480,7 +480,7 @@
     }
 
     /* =========================================================
-       البطاقات والمحتوى (بدون backdrop-filter ثقيل لمنع التقطيع)
+       البطاقات والمحتوى
        ========================================================= */
     .content-flow {
       position: relative;
@@ -827,7 +827,7 @@
     }
 
     /* =========================================================
-       برنامج الحفل (محسن بتحريك GPU سريع دون Reflow)
+       برنامج الحفل (انسيابية فائقة للخط والكرة مع التمرير)
        ========================================================= */
     .timeline-container {
       position: relative;
@@ -841,8 +841,8 @@
       left: 50%;
       top: 14px;
       bottom: 14px;
-      width: 1px;
-      background: rgba(176, 132, 78, 0.28);
+      width: 1.5px;
+      background: rgba(176, 132, 78, 0.25);
       transform: translateX(-50%);
     }
 
@@ -853,15 +853,16 @@
       bottom: 14px;
       width: 2px;
       background: linear-gradient(180deg, var(--honey-gold), var(--espresso-ink));
-      transform: translateX(-50%) scaleY(0);
+      transform: translate3d(-50%, 0, 0) scaleY(0);
       transform-origin: top center;
       will-change: transform;
+      backface-visibility: hidden;
     }
 
     .traveling-bead {
       position: absolute;
       left: 50%;
-      top: 14px;
+      top: 8px;
       width: 12px;
       height: 12px;
       border-radius: 50%;
@@ -870,6 +871,7 @@
       box-shadow: 0 0 8px rgba(176, 132, 78, 0.45);
       transform: translate3d(-50%, 0, 0);
       will-change: transform;
+      backface-visibility: hidden;
       z-index: 10;
       pointer-events: none;
     }
@@ -881,9 +883,9 @@
       justify-content: space-between;
       margin-bottom: 34px;
       z-index: 2;
-      opacity: 0.52;
-      transform: scale(0.97);
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      opacity: 0.5;
+      transform: scale(0.98);
+      transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1), transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
     }
 
     .tl-row:last-child { margin-bottom: 0; }
@@ -902,6 +904,7 @@
       color: var(--taupe-soft);
       direction: ltr;
       font-family: var(--font-en);
+      transition: color 0.3s ease;
     }
 
     .tl-row.active .tl-time { color: var(--honey-deep); }
@@ -1712,7 +1715,6 @@
       }
     }
 
-    // إيقاف فوري لأي تفاعل يدوي لمنع تعارض التمرير مع الإصبع
     ['touchstart', 'touchmove', 'wheel', 'pointerdown'].forEach(evt => {
       window.addEventListener(evt, (e) => {
         if (!e.target.closest('#autoScrollBtn')) {
@@ -1789,6 +1791,10 @@
           if (entry.target.id === 'calendarSection') {
             triggerDateRoll();
           }
+          if (entry.target.id === 'timelineSection') {
+            cacheTimelineMetrics();
+            updateTimelineMotion();
+          }
           observer.unobserve(entry.target);
         }
       });
@@ -1796,57 +1802,81 @@
 
     cards.forEach(card => observer.observe(card));
 
-    /* تحسين حركة برنامج الحفل باستخدام GPU بدون إعادة حساب التخطيط */
+    /* حركة انسيابية ودقيقة لخط برنامج الحفل والكرة */
     const timelineBox = document.getElementById('timelineBox');
     const timelineProgress = document.getElementById('timelineProgress');
     const travelingBead = document.getElementById('travelingBead');
     const tlRows = Array.from(document.querySelectorAll('.tl-row'));
     let rowCenters = [];
     let trackHeight = 0;
-    let isTicking = false;
+    let currentProgress = 0;
+    let targetProgress = 0;
+    let isTimelineAnimating = false;
 
     function cacheTimelineMetrics() {
       if (!timelineBox) return;
-      trackHeight = Math.max(1, timelineBox.offsetHeight - 28);
+      const boxHeight = timelineBox.offsetHeight;
+      if (boxHeight <= 0) return;
+      trackHeight = Math.max(1, boxHeight - 28);
       rowCenters = tlRows.map(row => row.offsetTop + (row.offsetHeight / 2) - 14);
     }
 
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(cacheTimelineMetrics);
+    }
     window.addEventListener('resize', cacheTimelineMetrics, { passive: true });
-    setTimeout(cacheTimelineMetrics, 150);
+    setTimeout(cacheTimelineMetrics, 300);
 
-    function updateTimelineMotion() {
-      isTicking = false;
-      if (!timelineBox) return;
-      if (!trackHeight) cacheTimelineMetrics();
+    function animateTimelineFrame() {
+      if (!timelineBox) {
+        isTimelineAnimating = false;
+        return;
+      }
 
-      const rect = timelineBox.getBoundingClientRect();
-      const triggerY = window.innerHeight * 0.55;
+      // تنعيم الحركة (Lerp) لإزالة أي اهتزاز ناتج عن قفزات التمرير
+      const diff = targetProgress - currentProgress;
+      if (Math.abs(diff) < 0.0005) {
+        currentProgress = targetProgress;
+        isTimelineAnimating = false;
+      } else {
+        currentProgress += diff * 0.22;
+        requestAnimationFrame(animateTimelineFrame);
+      }
 
-      if (rect.top <= window.innerHeight && rect.bottom >= 0) {
-        let progress = (triggerY - (rect.top + 14)) / trackHeight;
-        progress = Math.max(0, Math.min(1, progress));
+      const beadOffset = currentProgress * trackHeight;
+      travelingBead.style.transform = `translate3d(-50%, ${beadOffset.toFixed(2)}px, 0)`;
+      timelineProgress.style.transform = `translate3d(-50%, 0, 0) scaleY(${currentProgress.toFixed(4)})`;
 
-        const beadOffset = progress * trackHeight;
-        travelingBead.style.transform = `translate3d(-50%, ${beadOffset}px, 0)`;
-        timelineProgress.style.transform = `translateX(-50%) scaleY(${progress})`;
-
-        for (let i = 0; i < tlRows.length; i++) {
-          const rowCenter = rowCenters[i];
-          if (Math.abs(rowCenter - beadOffset) < 26 || rowCenter <= beadOffset) {
-            tlRows[i].classList.add('active');
-          } else {
-            tlRows[i].classList.remove('active');
-          }
+      for (let i = 0; i < tlRows.length; i++) {
+        if (rowCenters[i] <= beadOffset + 12) {
+          tlRows[i].classList.add('active');
+        } else {
+          tlRows[i].classList.remove('active');
         }
       }
     }
 
-    window.addEventListener('scroll', () => {
-      if (!isTicking) {
-        isTicking = true;
-        requestAnimationFrame(updateTimelineMotion);
+    function updateTimelineMotion() {
+      if (!timelineBox) return;
+      if (!trackHeight || rowCenters.length === 0) cacheTimelineMetrics();
+
+      const rect = timelineBox.getBoundingClientRect();
+      const viewportH = window.innerHeight;
+
+      if (rect.top <= viewportH && rect.bottom >= 0) {
+        // حساب التقدم النسبي بسلاسة بين دخول القسم وخروجه من منتصف الشاشة
+        const triggerY = viewportH * 0.56;
+        let rawProgress = (triggerY - (rect.top + 14)) / trackHeight;
+        targetProgress = Math.max(0, Math.min(1, rawProgress));
+
+        if (!isTimelineAnimating) {
+          isTimelineAnimating = true;
+          requestAnimationFrame(animateTimelineFrame);
+        }
       }
-    }, { passive: true });
+    }
+
+    window.addEventListener('scroll', updateTimelineMotion, { passive: true });
     updateTimelineMotion();
 
     /* بريق غبار الضوء العسلي الخفيف والأنيق دون إبطاء المعالج */
